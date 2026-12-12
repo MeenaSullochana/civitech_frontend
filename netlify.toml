@@ -6,6 +6,7 @@
 [build.environment]
   NODE_VERSION = "22"
   CI = "false"
+  VITE_API_URL = "https://civitech-backend.onrender.com/api"
 
 [[redirects]]
   from = "/*"
