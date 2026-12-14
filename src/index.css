@@ -513,17 +513,32 @@ input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--primary)
 .qs-meta strong { font-family: var(--font-display); font-size: 22px; color: #0b2a6b; white-space: nowrap; line-height: 1.15; }
 .qs-meta small { color: #6b7280; font-size: 12.5px; }
 .qs-parties {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px;
-  margin-bottom: 18px; padding: 14px 16px; background: #f8fafc; border-radius: 10px;
-  border: 1px solid #e5e7eb;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px 36px;
+  margin-bottom: 18px; padding: 16px 18px; background: #f8fafc; border-radius: 10px;
+  border: 1px solid #e5e7eb; align-items: start;
 }
+.qs-party { min-width: 0; }
 .qs-label {
   display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .12em;
-  text-transform: uppercase; color: #0b2a6b; margin-bottom: 6px;
+  text-transform: uppercase; color: #0b2a6b; margin-bottom: 10px;
 }
-.qs-parties strong { display: block; font-size: 15px; margin-bottom: 2px; color: #111827; }
-.qs-parties div { font-size: 13px; color: #4b5563; line-height: 1.45; }
-.qs-intro { margin: 8px 0 0; color: #4b5563; line-height: 1.5; white-space: pre-wrap; font-size: 12.5px; font-weight: 400; }
+.qs-details { margin: 0; display: grid; gap: 7px; }
+.qs-details > div {
+  display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px;
+  align-items: start; font-size: 13px; line-height: 1.45;
+}
+.qs-details dt {
+  margin: 0; color: #6b7280; font-weight: 600; font-size: 12px;
+}
+.qs-details dd {
+  margin: 0; color: #111827; font-weight: 500; min-width: 0;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.qs-details .qs-address { white-space: pre-wrap; }
+.qs-regarding-title {
+  display: block; font-size: 15px; font-weight: 700; color: #111827; margin: 0 0 6px;
+}
+.qs-intro { margin: 0; color: #4b5563; line-height: 1.5; white-space: pre-wrap; font-size: 12.5px; font-weight: 400; }
 .qs-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px; }
 .qs-table th {
   text-align: left; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;

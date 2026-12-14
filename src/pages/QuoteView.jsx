@@ -76,17 +76,42 @@ export default function QuoteView() {
         />
 
         <section className="qs-parties">
-          <div>
+          <div className="qs-party">
             <span className="qs-label">Bill to</span>
-            <strong>{q.clientName || q.clientEmail || 'Client'}</strong>
-            {q.clientCompany && <div>{q.clientCompany}</div>}
-            {q.clientEmail && <div>{q.clientEmail}</div>}
-            {q.clientPhone && <div>{q.clientPhone}</div>}
-            {q.clientAddress && <div>{q.clientAddress}</div>}
+            <dl className="qs-details">
+              <div>
+                <dt>Name</dt>
+                <dd>{q.clientName || q.clientEmail || 'Client'}</dd>
+              </div>
+              {q.clientCompany && (
+                <div>
+                  <dt>Company</dt>
+                  <dd>{q.clientCompany}</dd>
+                </div>
+              )}
+              {q.clientEmail && (
+                <div>
+                  <dt>Email</dt>
+                  <dd>{q.clientEmail}</dd>
+                </div>
+              )}
+              {q.clientPhone && (
+                <div>
+                  <dt>Phone</dt>
+                  <dd>{q.clientPhone}</dd>
+                </div>
+              )}
+              {q.clientAddress && (
+                <div>
+                  <dt>Address</dt>
+                  <dd className="qs-address">{q.clientAddress}</dd>
+                </div>
+              )}
+            </dl>
           </div>
-          <div>
+          <div className="qs-party">
             <span className="qs-label">Regarding</span>
-            <strong>{q.title}</strong>
+            <strong className="qs-regarding-title">{q.title}</strong>
             {q.intro && <p className="qs-intro">{q.intro}</p>}
           </div>
         </section>
