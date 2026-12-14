@@ -152,7 +152,7 @@ export default function QuoteEditor() {
   if (loading || !form) return <PageLoader label="Loading quotation…" />;
 
   return (
-    <div className="page narrow quote-editor">
+    <div className="page quote-editor">
       <div className="page-head">
         <div>
           <button className="btn btn-secondary btn-sm" onClick={() => navigate('/quotes')} style={{ marginBottom: 10 }}>

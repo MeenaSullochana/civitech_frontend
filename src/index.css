@@ -266,6 +266,12 @@ input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--primary)
 
 .page { max-width: 1240px; margin: 0 auto; padding: 36px 40px 56px; display: grid; gap: 24px; animation: rise .35s ease-out; }
 .page.narrow { max-width: 920px; }
+.page.quote-editor {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 28px 28px 48px;
+}
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .page-head h1 { font-size: 27px; }
@@ -444,10 +450,11 @@ input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--primary)
 }
 .quote-letterhead-card .qs-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) max-content;
   align-items: start;
-  gap: 16px 20px;
+  gap: 16px 24px;
   margin-bottom: 0; padding-bottom: 0; border-bottom: 0;
+  width: 100%;
 }
 .quote-letterhead-card .qs-logo {
   width: 88px; max-height: 88px; padding: 6px; border-radius: 10px;
@@ -455,15 +462,16 @@ input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--primary)
 }
 .quote-letterhead-card .qs-brand { color: var(--text); font-size: 18px; }
 .quote-letterhead-card .qs-company { color: var(--text-2); min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
-.quote-letterhead-card .qs-brand-block { min-width: 0; }
+.quote-letterhead-card .qs-brand-block { min-width: 0; max-width: 100%; }
 .quote-letterhead-card .qs-meta {
   justify-self: end; text-align: right; justify-items: end;
+  flex-shrink: 0; min-width: max-content;
 }
 .quote-letterhead-card .qs-meta em { color: #c4122f; }
 .quote-letterhead-card .qs-meta strong { color: var(--text); font-size: 18px; white-space: nowrap; }
 @media (max-width: 720px) {
   .quote-letterhead-card .qs-top { grid-template-columns: 1fr; }
-  .quote-letterhead-card .qs-meta { justify-self: start; text-align: left; justify-items: start; }
+  .quote-letterhead-card .qs-meta { justify-self: start; text-align: left; justify-items: start; min-width: 0; }
 }
 
 .quote-sheet {
