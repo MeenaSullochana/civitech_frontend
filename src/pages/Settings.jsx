@@ -69,7 +69,7 @@ export default function Settings() {
 
   const [company, setCompany] = useState({
     companyName: '', companyEmail: '', companyPhone: '', companyAddress: '', companyGstin: '', companyWebsite: '',
-    defaultTaxPercent: 18, defaultTaxLabel: 'GST', defaultCurrency: 'INR', defaultTerms: '', quoteIntro: '',
+    companyLogo: '', defaultTaxPercent: 18, defaultTaxLabel: 'GST', defaultCurrency: 'INR', defaultTerms: '', quoteIntro: '',
   });
   const [savingCompany, setSavingCompany] = useState(false);
 
@@ -96,6 +96,7 @@ export default function Settings() {
       companyAddress: d.companyAddress || '',
       companyGstin: d.companyGstin || '',
       companyWebsite: d.companyWebsite || '',
+      companyLogo: d.companyLogo || '',
       defaultTaxPercent: d.defaultTaxPercent ?? 18,
       defaultTaxLabel: d.defaultTaxLabel || 'GST',
       defaultCurrency: d.defaultCurrency || 'INR',
@@ -396,16 +397,38 @@ export default function Settings() {
           }}
         >
           <div className="form-grid">
-            <label className="field"><span>Company name</span><div className="input-wrap"><input value={company.companyName} onChange={(e) => setCo('companyName', e.target.value)} placeholder="Glad India Technologies" /></div></label>
-            <label className="field"><span>Company email</span><div className="input-wrap"><input value={company.companyEmail} onChange={(e) => setCo('companyEmail', e.target.value)} placeholder="hello@company.com" /></div></label>
-            <label className="field"><span>Phone</span><div className="input-wrap"><input value={company.companyPhone} onChange={(e) => setCo('companyPhone', e.target.value)} /></div></label>
+            <label className="field"><span>Company name</span><div className="input-wrap"><input value={company.companyName} onChange={(e) => setCo('companyName', e.target.value)} placeholder="Civitech India Pvt Ltd" /></div></label>
+            <label className="field"><span>Company email</span><div className="input-wrap"><input value={company.companyEmail} onChange={(e) => setCo('companyEmail', e.target.value)} placeholder="civitechin@gmail.com" /></div></label>
+            <label className="field"><span>Phone</span><div className="input-wrap"><input value={company.companyPhone} onChange={(e) => setCo('companyPhone', e.target.value)} placeholder="+91 9840098890 / 8056013267" /></div></label>
             <label className="field"><span>GSTIN</span><div className="input-wrap"><input value={company.companyGstin} onChange={(e) => setCo('companyGstin', e.target.value)} /></div></label>
-            <label className="field"><span>Website</span><div className="input-wrap"><input value={company.companyWebsite} onChange={(e) => setCo('companyWebsite', e.target.value)} /></div></label>
+            <label className="field"><span>Website</span><div className="input-wrap"><input value={company.companyWebsite} onChange={(e) => setCo('companyWebsite', e.target.value)} placeholder="https://www.civitechindia.net/" /></div></label>
+            <label className="field"><span>Logo URL</span><div className="input-wrap"><input value={company.companyLogo} onChange={(e) => setCo('companyLogo', e.target.value)} placeholder="https://www.civitechindia.net/img/logo.jpg" /></div></label>
             <label className="field"><span>Default currency</span><div className="input-wrap"><input value={company.defaultCurrency} onChange={(e) => setCo('defaultCurrency', e.target.value.toUpperCase())} /></div></label>
             <label className="field"><span>Default tax %</span><div className="input-wrap"><input type="number" min={0} max={100} value={company.defaultTaxPercent} onChange={(e) => setCo('defaultTaxPercent', e.target.value)} /></div></label>
             <label className="field"><span>Tax label</span><div className="input-wrap"><input value={company.defaultTaxLabel} onChange={(e) => setCo('defaultTaxLabel', e.target.value)} /></div></label>
           </div>
-          <label className="field"><span>Address</span><textarea rows={2} value={company.companyAddress} onChange={(e) => setCo('companyAddress', e.target.value)} /></label>
+          {company.companyLogo && (
+            <div className="company-logo-preview">
+              <img src={company.companyLogo} alt="Company logo preview" />
+            </div>
+          )}
+          <label className="field"><span>Address</span><textarea rows={2} value={company.companyAddress} onChange={(e) => setCo('companyAddress', e.target.value)} placeholder="#7, Inner Circular Road, Near JJ Indoor Stadium, Kilpauk Garden, Chennai - 600 010." /></label>
+          <div className="form-actions" style={{ marginTop: 0, marginBottom: 12 }}>
+            <Button
+              type="button"
+              onClick={() => setCompany((c) => ({
+                ...c,
+                companyName: 'Civitech India Pvt Ltd',
+                companyEmail: 'civitechin@gmail.com',
+                companyPhone: '+91 9840098890 / 8056013267 | Ph: 044-2660 2359',
+                companyAddress: '#7, Inner Circular Road, Near JJ Indoor Stadium, Kilpauk Garden, Chennai - 600 010.',
+                companyWebsite: 'https://www.civitechindia.net/',
+                companyLogo: 'https://www.civitechindia.net/img/logo.jpg',
+              }))}
+            >
+              Fill from civitechindia.net
+            </Button>
+          </div>
           <label className="field"><span>Default quote introduction</span><textarea rows={2} value={company.quoteIntro} onChange={(e) => setCo('quoteIntro', e.target.value)} /></label>
           <label className="field"><span>Default terms & conditions</span><textarea rows={4} value={company.defaultTerms} onChange={(e) => setCo('defaultTerms', e.target.value)} /></label>
           <div className="form-actions">

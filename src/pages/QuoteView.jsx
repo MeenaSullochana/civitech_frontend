@@ -4,6 +4,7 @@ import { ArrowLeft, Edit3, Printer, Send } from 'lucide-react';
 import api, { errMsg } from '../api';
 import { useToast } from '../context/ToastContext';
 import { Button, PageLoader } from '../components/ui';
+import QuoteLetterhead from '../components/QuoteLetterhead';
 import { fullDate, money } from '../utils';
 
 export default function QuoteView() {
@@ -59,25 +60,17 @@ export default function QuoteView() {
       </div>
 
       <article className="quote-sheet">
-        <header className="qs-top">
-          <div>
-            <div className="qs-brand">{company.name || 'Your Company'}</div>
-            <div className="qs-company muted">
-              {company.address && <div>{company.address}</div>}
-              {(company.email || company.phone) && (
-                <div>{[company.email, company.phone].filter(Boolean).join(' · ')}</div>
-              )}
-              {company.gstin && <div>GSTIN: {company.gstin}</div>}
-              {company.website && <div>{company.website}</div>}
+        <QuoteLetterhead
+          company={company}
+          meta={
+            <div className="qs-meta">
+              <em>QUOTATION</em>
+              <strong>{q.number}</strong>
+              <small>Date: {fullDate(q.createdAt).replace(/ at .*/, '')}</small>
+              {q.validUntil && <small>Valid until: {fullDate(q.validUntil).replace(/ at .*/, '')}</small>}
             </div>
-          </div>
-          <div className="qs-meta">
-            <em>QUOTATION</em>
-            <strong>{q.number}</strong>
-            <small>Date: {fullDate(q.createdAt).replace(/ at .*/, '')}</small>
-            {q.validUntil && <small>Valid until: {fullDate(q.validUntil).replace(/ at .*/, '')}</small>}
-          </div>
-        </header>
+          }
+        />
 
         <section className="qs-parties">
           <div>

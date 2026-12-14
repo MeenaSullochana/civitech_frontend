@@ -4,6 +4,7 @@ import { ArrowLeft, Plus, Save, Send, Trash2, Eye } from 'lucide-react';
 import api, { errMsg } from '../api';
 import { useToast } from '../context/ToastContext';
 import { Button, PageLoader } from '../components/ui';
+import QuoteLetterhead from '../components/QuoteLetterhead';
 import { lineAmount, money } from '../utils';
 
 const blankLine = () => ({ description: '', quantity: 1, unit: 'nos', rate: 0 });
@@ -43,6 +44,7 @@ export default function QuoteEditor() {
           if (!alive) return;
           setForm({
             ...data,
+            company: data.company || null,
             items: data.items?.length ? data.items.map((it) => ({ ...it })) : [blankLine()],
             validUntil: data.validUntil ? data.validUntil.slice(0, 10) : '',
           });
@@ -52,6 +54,7 @@ export default function QuoteEditor() {
           const until = new Date(Date.now() + (data.validDays || 15) * 864e5).toISOString().slice(0, 10);
           setForm({
             enquiry: data.enquiry || enquiryId || null,
+            company: data.company || null,
             clientName: data.clientName || '',
             clientEmail: data.clientEmail || '',
             clientPhone: '',
@@ -174,6 +177,18 @@ export default function QuoteEditor() {
           </Button>
         </div>
       </div>
+
+      <section className="card settings-card quote-letterhead-card">
+        <QuoteLetterhead
+          company={form.company}
+          meta={
+            <div className="qs-meta">
+              <em>QUOTATION</em>
+              <strong>{isNew ? 'Draft' : form.number}</strong>
+            </div>
+          }
+        />
+      </section>
 
       <section className="card settings-card">
         <h3>Client</h3>
