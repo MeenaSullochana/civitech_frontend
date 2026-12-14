@@ -8,6 +8,9 @@
   CI = "false"
   VITE_API_URL = "https://civitech-backend.onrender.com/api"
 
+[functions]
+  directory = "netlify/functions"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
