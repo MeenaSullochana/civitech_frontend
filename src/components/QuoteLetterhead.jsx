@@ -20,7 +20,7 @@ export function resolveCompany(company = {}) {
 }
 
 /** Company logo + contact block used on quotation editor/preview. */
-export default function QuoteLetterhead({ company, meta, className = '' }) {
+export default function QuoteLetterhead({ company, meta, className = '', showName = true }) {
   const c = resolveCompany(company);
 
   return (
@@ -35,10 +35,15 @@ export default function QuoteLetterhead({ company, meta, className = '' }) {
           }}
         />
         <div className="qs-company">
-          <div className="qs-brand">{c.name}</div>
+          {showName && <div className="qs-brand">{c.name}</div>}
           {c.address && <div>{c.address}</div>}
-          {c.email && <div>Email: {c.email}</div>}
-          {c.phone && <div>Mobile: {c.phone}</div>}
+          {(c.email || c.phone) && (
+            <div>
+              {c.email && <span>Email: {c.email}</span>}
+              {c.email && c.phone && <span className="qs-sep"> · </span>}
+              {c.phone && <span>Mobile: {c.phone}</span>}
+            </div>
+          )}
           {c.gstin && <div>GSTIN: {c.gstin}</div>}
           {c.website && <div>{c.website}</div>}
         </div>

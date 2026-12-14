@@ -7,6 +7,8 @@ import { Button, PageLoader } from '../components/ui';
 import QuoteLetterhead from '../components/QuoteLetterhead';
 import { fullDate, money } from '../utils';
 
+const shortDate = (d) => fullDate(d).replace(/ at .*/, '');
+
 export default function QuoteView() {
   const { id } = useParams();
   const toast = useToast();
@@ -62,12 +64,13 @@ export default function QuoteView() {
       <article className="quote-sheet">
         <QuoteLetterhead
           company={company}
+          showName={false}
           meta={
             <div className="qs-meta">
               <em>QUOTATION</em>
               <strong>{q.number}</strong>
-              <small>Date: {fullDate(q.createdAt).replace(/ at .*/, '')}</small>
-              {q.validUntil && <small>Valid until: {fullDate(q.validUntil).replace(/ at .*/, '')}</small>}
+              <small>Date: {shortDate(q.createdAt)}</small>
+              {q.validUntil && <small>Valid until: {shortDate(q.validUntil)}</small>}
             </div>
           }
         />
@@ -79,43 +82,42 @@ export default function QuoteView() {
             {q.clientCompany && <div>{q.clientCompany}</div>}
             {q.clientEmail && <div>{q.clientEmail}</div>}
             {q.clientPhone && <div>{q.clientPhone}</div>}
-            {q.clientAddress && <div className="muted">{q.clientAddress}</div>}
+            {q.clientAddress && <div>{q.clientAddress}</div>}
           </div>
           <div>
             <span className="qs-label">Regarding</span>
             <strong>{q.title}</strong>
+            {q.intro && <p className="qs-intro">{q.intro}</p>}
           </div>
         </section>
-
-        {q.intro && <p className="qs-intro">{q.intro}</p>}
 
         <table className="qs-table">
           <thead>
             <tr>
-              <th>#</th>
+              <th className="col-num">#</th>
               <th>Description</th>
-              <th>Qty</th>
-              <th>Unit</th>
-              <th>Rate</th>
-              <th>Amount</th>
+              <th className="col-qty">Qty</th>
+              <th className="col-unit">Unit</th>
+              <th className="col-money">Rate</th>
+              <th className="col-money">Amount</th>
             </tr>
           </thead>
           <tbody>
             {q.items.map((it, i) => (
               <tr key={it._id || i}>
-                <td>{i + 1}</td>
+                <td className="col-num">{i + 1}</td>
                 <td>{it.description}</td>
-                <td>{it.quantity}</td>
-                <td>{it.unit}</td>
-                <td>{money(it.rate, q.currency)}</td>
-                <td>{money(it.amount ?? it.quantity * it.rate, q.currency)}</td>
+                <td className="col-qty">{it.quantity}</td>
+                <td className="col-unit">{it.unit}</td>
+                <td className="col-money">{money(it.rate, q.currency)}</td>
+                <td className="col-money">{money(it.amount ?? it.quantity * it.rate, q.currency)}</td>
               </tr>
             ))}
           </tbody>
         </table>
 
         <div className="qs-summary">
-          <div>
+          <div className="qs-notes">
             {q.notes && (
               <>
                 <span className="qs-label">Notes</span>
@@ -140,8 +142,12 @@ export default function QuoteView() {
         </div>
 
         <footer className="qs-foot">
-          <div>Prepared by {q.createdBy || 'Admin'}</div>
-          <div className="muted">Thank you for your business.</div>
+          <div>
+            <div className="qs-sign-label">Authorized signatory</div>
+            <div className="qs-sign-line" />
+            <div>Prepared by {q.createdBy || 'Admin'}</div>
+          </div>
+          <div className="qs-thanks">Thank you for your business.</div>
         </footer>
       </article>
     </div>
