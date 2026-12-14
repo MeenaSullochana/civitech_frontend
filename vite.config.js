@@ -7,7 +7,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       // Local only — production uses VITE_API_URL (full backend URL)
-      '/api': { target: 'http://localhost:5000', changeOrigin: true },
+      '/api': { target: 'http://localhost:7008', changeOrigin: true },
     },
   },
   preview: { port: 5173 },
