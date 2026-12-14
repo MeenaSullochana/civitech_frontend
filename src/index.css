@@ -448,31 +448,22 @@ input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--primary)
 .quote-letterhead-card {
   overflow: visible;
 }
+.quote-letterhead-card .qs-letterhead { margin-bottom: 0; }
 .quote-letterhead-card .qs-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
-  align-items: start;
-  gap: 16px 24px;
-  margin-bottom: 0; padding-bottom: 0; border-bottom: 0;
-  width: 100%;
+  margin-bottom: 12px; padding-bottom: 0; border-bottom: 0;
 }
 .quote-letterhead-card .qs-logo {
-  width: 88px; max-height: 88px; padding: 6px; border-radius: 10px;
+  width: 96px; max-height: 96px; padding: 6px; border-radius: 10px;
   background: #fff; border: 1px solid var(--border);
 }
-.quote-letterhead-card .qs-brand { color: var(--text); font-size: 18px; }
-.quote-letterhead-card .qs-company { color: var(--text-2); min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
-.quote-letterhead-card .qs-brand-block { min-width: 0; max-width: 100%; }
-.quote-letterhead-card .qs-meta {
-  justify-self: end; text-align: right; justify-items: end;
-  flex-shrink: 0; min-width: max-content;
+.quote-letterhead-card .qs-brand { color: var(--text); font-size: 16px; }
+.quote-letterhead-card .qs-company {
+  color: var(--text-2);
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
 }
 .quote-letterhead-card .qs-meta em { color: #c4122f; }
 .quote-letterhead-card .qs-meta strong { color: var(--text); font-size: 18px; white-space: nowrap; }
-@media (max-width: 720px) {
-  .quote-letterhead-card .qs-top { grid-template-columns: 1fr; }
-  .quote-letterhead-card .qs-meta { justify-self: start; text-align: left; justify-items: start; min-width: 0; }
-}
 
 .quote-view-page {
   max-width: none;
@@ -485,21 +476,28 @@ input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--primary)
   border: 1px solid var(--border); box-shadow: var(--shadow-lg); max-width: 980px; margin: 0 auto;
   overflow: visible;
 }
-.qs-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
-  align-items: start;
-  gap: 20px 28px;
-  margin-bottom: 20px; padding-bottom: 16px;
+.qs-letterhead {
+  margin-bottom: 18px; padding-bottom: 14px;
   border-bottom: 3px solid #0b2a6b;
 }
-.qs-brand-block { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
+.qs-top {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 28px;
+  margin-bottom: 12px;
+}
+.qs-brand-block { display: flex; align-items: center; min-width: 0; }
 .qs-logo {
-  display: block; width: 96px; height: auto; max-height: 92px; object-fit: contain; flex-shrink: 0;
+  display: block; width: 110px; height: auto; max-height: 100px; object-fit: contain; flex-shrink: 0;
   background: #fff;
 }
-.qs-brand { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -.02em; color: #0b2a6b; margin-bottom: 4px; }
-.qs-company { font-size: 12.5px; line-height: 1.5; color: #4b5563; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+.qs-brand { font-family: var(--font-display); font-size: 16px; font-weight: 700; letter-spacing: -.02em; color: #0b2a6b; margin-bottom: 4px; }
+.qs-company {
+  font-size: 12.5px; line-height: 1.55; color: #4b5563;
+  min-width: 0; overflow-wrap: anywhere; word-break: break-word;
+}
 .qs-sep { color: #9ca3af; }
 .qs-meta {
   text-align: right; display: grid; gap: 3px; justify-items: end;
@@ -596,7 +594,7 @@ input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--primary)
   .quote-items-row input:first-child { grid-column: 1 / -1; }
   .quote-items-row strong { text-align: left; }
   .qs-parties, .qs-summary { grid-template-columns: 1fr; }
-  .qs-top { grid-template-columns: 1fr; }
+  .qs-top { grid-template-columns: 1fr; justify-content: start; }
   .qs-meta { text-align: left; justify-items: start; min-width: 0; }
   .qs-brand-block { align-items: center; }
 }

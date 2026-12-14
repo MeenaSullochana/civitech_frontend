@@ -19,36 +19,39 @@ export function resolveCompany(company = {}) {
   };
 }
 
-/** Company logo + contact block used on quotation editor/preview. */
-export default function QuoteLetterhead({ company, meta, className = '', showName = true }) {
+/** Company logo on top; contact details listed below. */
+export default function QuoteLetterhead({ company, meta, className = '', showName = false }) {
   const c = resolveCompany(company);
 
   return (
-    <header className={`qs-top ${className}`.trim()}>
-      <div className="qs-brand-block">
-        <img
-          className="qs-logo"
-          src={c.logo}
-          alt={c.name}
-          onError={(e) => {
-            if (e.currentTarget.src !== FALLBACK.logo) e.currentTarget.src = FALLBACK.logo;
-          }}
-        />
-        <div className="qs-company">
-          {showName && <div className="qs-brand">{c.name}</div>}
-          {c.address && <div>{c.address}</div>}
-          {(c.email || c.phone) && (
-            <div>
-              {c.email && <span>Email: {c.email}</span>}
-              {c.email && c.phone && <span className="qs-sep"> · </span>}
-              {c.phone && <span>Mobile: {c.phone}</span>}
-            </div>
-          )}
-          {c.gstin && <div>GSTIN: {c.gstin}</div>}
-          {c.website && <div>{c.website}</div>}
+    <header className={`qs-letterhead ${className}`.trim()}>
+      <div className="qs-top">
+        <div className="qs-brand-block">
+          <img
+            className="qs-logo"
+            src={c.logo}
+            alt={c.name}
+            onError={(e) => {
+              if (e.currentTarget.src !== FALLBACK.logo) e.currentTarget.src = FALLBACK.logo;
+            }}
+          />
         </div>
+        {meta}
       </div>
-      {meta}
+
+      <div className="qs-company">
+        {showName && <div className="qs-brand">{c.name}</div>}
+        {c.address && <div>{c.address}</div>}
+        {(c.email || c.phone) && (
+          <div>
+            {c.email && <span>Email: {c.email}</span>}
+            {c.email && c.phone && <span className="qs-sep"> · </span>}
+            {c.phone && <span>Mobile: {c.phone}</span>}
+          </div>
+        )}
+        {c.gstin && <div>GSTIN: {c.gstin}</div>}
+        {c.website && <div>{c.website}</div>}
+      </div>
     </header>
   );
 }
