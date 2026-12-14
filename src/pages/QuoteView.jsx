@@ -26,13 +26,22 @@ export default function QuoteView() {
   }, [id, toast]);
 
   const send = async () => {
+    if (!q?.clientEmail) {
+      toast.error('Add a client email before sending');
+      return;
+    }
     setSending(true);
     try {
-      const { data } = await api.post(`/quotes/${id}/send`);
+      toast.info(`Sending PDF to ${q.clientEmail}…`);
+      const { data } = await api.post(`/quotes/${id}/send`, null, { timeout: 60000 });
       setQ(data);
       toast.success(`Quotation PDF emailed to ${data.clientEmail}`);
     } catch (e) {
-      toast.error(errMsg(e));
+      const msg =
+        e?.code === 'ECONNABORTED'
+          ? 'Email send timed out. Check Gmail app password in Settings, then try again.'
+          : errMsg(e);
+      toast.error(msg);
     } finally {
       setSending(false);
     }

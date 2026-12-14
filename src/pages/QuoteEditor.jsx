@@ -145,15 +145,23 @@ export default function QuoteEditor() {
       const { data: saved } = isNew
         ? await api.post('/quotes', body)
         : await api.put(`/quotes/${id}`, body);
-      if (isNew) navigate(`/quotes/${saved._id}`, { replace: true });
-      else setForm({ ...saved, company: form.company || saved.company, items: saved.items.map((it) => ({ ...it })), validUntil: saved.validUntil ? saved.validUntil.slice(0, 10) : '' });
 
       toast.info(`Sending PDF to ${saved.clientEmail}…`);
-      const { data } = await api.post(`/quotes/${saved._id}/send`);
+      const { data } = await api.post(`/quotes/${saved._id}/send`, null, { timeout: 60000 });
       toast.success(`Quotation PDF emailed to ${data.clientEmail}`);
-      setForm({ ...data, company: form.company || data.company, items: data.items.map((it) => ({ ...it })), validUntil: data.validUntil ? data.validUntil.slice(0, 10) : '' });
+      setForm({
+        ...data,
+        company: form.company || data.company,
+        items: (data.items || []).map((it) => ({ ...it })),
+        validUntil: data.validUntil ? data.validUntil.slice(0, 10) : '',
+      });
+      if (isNew) navigate(`/quotes/${saved._id}`, { replace: true });
     } catch (e) {
-      toast.error(errMsg(e));
+      const msg =
+        e?.code === 'ECONNABORTED'
+          ? 'Email send timed out. Check Gmail app password in Settings, then try again.'
+          : errMsg(e);
+      toast.error(msg);
     } finally {
       setSending(false);
     }
