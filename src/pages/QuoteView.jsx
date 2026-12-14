@@ -30,7 +30,7 @@ export default function QuoteView() {
     try {
       const { data } = await api.post(`/quotes/${id}/send`);
       setQ(data);
-      toast.success(`Quote emailed to ${data.clientEmail}`);
+      toast.success(`Quotation PDF emailed to ${data.clientEmail}`);
     } catch (e) {
       toast.error(errMsg(e));
     } finally {
@@ -57,7 +57,9 @@ export default function QuoteView() {
         <div className="form-actions" style={{ marginTop: 0 }}>
           <Button icon={Edit3} onClick={() => navigate(`/quotes/${id}`)}>Edit</Button>
           <Button icon={Printer} onClick={() => window.print()}>Print / PDF</Button>
-          <Button variant="primary" icon={Send} loading={sending} onClick={send} disabled={!q.clientEmail}>Email client</Button>
+          <Button variant="primary" icon={Send} loading={sending} onClick={send} disabled={!q.clientEmail}>
+            {sending ? 'Sending PDF…' : 'Email PDF'}
+          </Button>
         </div>
       </div>
 

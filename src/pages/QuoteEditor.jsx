@@ -135,13 +135,23 @@ export default function QuoteEditor() {
   };
 
   const send = async () => {
+    if (!form.clientEmail) {
+      toast.error('Add a client email before sending');
+      return;
+    }
     setSending(true);
     try {
-      const saved = await save();
-      if (!saved) return;
+      const body = payload();
+      const { data: saved } = isNew
+        ? await api.post('/quotes', body)
+        : await api.put(`/quotes/${id}`, body);
+      if (isNew) navigate(`/quotes/${saved._id}`, { replace: true });
+      else setForm({ ...saved, company: form.company || saved.company, items: saved.items.map((it) => ({ ...it })), validUntil: saved.validUntil ? saved.validUntil.slice(0, 10) : '' });
+
+      toast.info(`Sending PDF to ${saved.clientEmail}…`);
       const { data } = await api.post(`/quotes/${saved._id}/send`);
-      toast.success(`Quote emailed to ${data.clientEmail}`);
-      setForm({ ...data, items: data.items.map((it) => ({ ...it })), validUntil: data.validUntil ? data.validUntil.slice(0, 10) : '' });
+      toast.success(`Quotation PDF emailed to ${data.clientEmail}`);
+      setForm({ ...data, company: form.company || data.company, items: data.items.map((it) => ({ ...it })), validUntil: data.validUntil ? data.validUntil.slice(0, 10) : '' });
     } catch (e) {
       toast.error(errMsg(e));
     } finally {
@@ -173,7 +183,7 @@ export default function QuoteEditor() {
           )}
           <Button icon={Save} loading={saving} onClick={() => save()}>Save</Button>
           <Button variant="primary" icon={Send} loading={sending} onClick={send} disabled={!form.clientEmail}>
-            Save & email
+            {sending ? 'Sending PDF…' : 'Save & email PDF'}
           </Button>
         </div>
       </div>
@@ -278,7 +288,9 @@ export default function QuoteEditor() {
         </div>
         <div className="form-actions">
           <Button icon={Save} loading={saving} onClick={() => save({ andView: true })}>Save & preview</Button>
-          <Button variant="primary" icon={Send} loading={sending} onClick={send} disabled={!form.clientEmail}>Save & email client</Button>
+          <Button variant="primary" icon={Send} loading={sending} onClick={send} disabled={!form.clientEmail}>
+            {sending ? 'Sending PDF…' : 'Save & email PDF'}
+          </Button>
         </div>
       </section>
     </div>
