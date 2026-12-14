@@ -448,19 +448,13 @@ input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--primary)
 .quote-letterhead-card {
   overflow: visible;
 }
-.quote-letterhead-card .qs-letterhead { margin-bottom: 0; }
+.quote-letterhead-card .qs-letterhead { margin-bottom: 0; border-bottom: 0; padding-bottom: 0; }
 .quote-letterhead-card .qs-top {
-  margin-bottom: 12px; padding-bottom: 0; border-bottom: 0;
+  margin-bottom: 0; padding-bottom: 0; border-bottom: 0;
 }
 .quote-letterhead-card .qs-logo {
   width: 96px; max-height: 96px; padding: 6px; border-radius: 10px;
   background: #fff; border: 1px solid var(--border);
-}
-.quote-letterhead-card .qs-brand { color: var(--text); font-size: 16px; }
-.quote-letterhead-card .qs-company {
-  color: var(--text-2);
-  border-top: 1px solid var(--border);
-  padding-top: 12px;
 }
 .quote-letterhead-card .qs-meta em { color: #c4122f; }
 .quote-letterhead-card .qs-meta strong { color: var(--text); font-size: 18px; white-space: nowrap; }

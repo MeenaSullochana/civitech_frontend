@@ -64,7 +64,6 @@ export default function QuoteView() {
       <article className="quote-sheet">
         <QuoteLetterhead
           company={company}
-          showName={false}
           meta={
             <div className="qs-meta">
               <em>QUOTATION</em>

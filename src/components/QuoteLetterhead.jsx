@@ -19,8 +19,8 @@ export function resolveCompany(company = {}) {
   };
 }
 
-/** Company logo on top; contact details listed below. */
-export default function QuoteLetterhead({ company, meta, className = '', showName = false }) {
+/** Logo + quote meta only (no company address in the header). */
+export default function QuoteLetterhead({ company, meta, className = '' }) {
   const c = resolveCompany(company);
 
   return (
@@ -37,20 +37,6 @@ export default function QuoteLetterhead({ company, meta, className = '', showNam
           />
         </div>
         {meta}
-      </div>
-
-      <div className="qs-company">
-        {showName && <div className="qs-brand">{c.name}</div>}
-        {c.address && <div>{c.address}</div>}
-        {(c.email || c.phone) && (
-          <div>
-            {c.email && <span>Email: {c.email}</span>}
-            {c.email && c.phone && <span className="qs-sep"> · </span>}
-            {c.phone && <span>Mobile: {c.phone}</span>}
-          </div>
-        )}
-        {c.gstin && <div>GSTIN: {c.gstin}</div>}
-        {c.website && <div>{c.website}</div>}
       </div>
     </header>
   );
